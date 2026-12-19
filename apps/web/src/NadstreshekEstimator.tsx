@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { NadstreshekParams, RuleSet } from '@markec/types';
 import { STATIC_ASSESSMENT_DISCLAIMER } from '@markec/types';
 import { generate, buildNadstreshekTopViewRects } from '@markec/cad-kernel';
@@ -34,7 +34,7 @@ function Field({ label, value, onChange, min, max, step }: {
   );
 }
 
-export default function NadstreshekEstimator() {
+export default function NadstreshekEstimator({ loadRequest }: { loadRequest?: { project: MarkecProject; token: number } }) {
   const [length, setLength] = useState(NADSTRESHEK.length);
   const [depth, setDepth] = useState(NADSTRESHEK.depth);
   const [wallHeight, setWallHeight] = useState(NADSTRESHEK.wallHeight);
@@ -95,6 +95,10 @@ export default function NadstreshekEstimator() {
           setVatPct(i.vatPct); setMarginPct(i.marginPct);
           setRuleSetId(p.ruleSetId);
   };
+
+  useEffect(() => {
+    if (loadRequest !== undefined) handleProjectLoad(loadRequest.project);
+  }, [loadRequest?.token]);
 
   return (
     <section className="panel">

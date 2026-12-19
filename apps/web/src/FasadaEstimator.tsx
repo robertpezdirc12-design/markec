@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { FasadaParams, RuleSet } from '@markec/types';
 import { STATIC_ASSESSMENT_DISCLAIMER } from '@markec/types';
 import { generate, buildFasadaElevationRects } from '@markec/cad-kernel';
@@ -34,7 +34,7 @@ function Field({ label, value, onChange, min, max, step }: {
   );
 }
 
-export default function FasadaEstimator() {
+export default function FasadaEstimator({ loadRequest }: { loadRequest?: { project: MarkecProject; token: number } }) {
   const [length, setLength] = useState(FASADA.length);
   const [height, setHeight] = useState(FASADA.height);
   const [boardGap, setBoardGap] = useState(FASADA.boardGap);
@@ -85,6 +85,10 @@ export default function FasadaEstimator() {
           setVatPct(i.vatPct); setMarginPct(i.marginPct);
           setRuleSetId(p.ruleSetId);
   };
+
+  useEffect(() => {
+    if (loadRequest !== undefined) handleProjectLoad(loadRequest.project);
+  }, [loadRequest?.token]);
 
   return (
     <section className="panel">

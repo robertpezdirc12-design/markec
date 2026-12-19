@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { BalkonParams, RuleSet } from '@markec/types';
 import { STATIC_ASSESSMENT_DISCLAIMER } from '@markec/types';
 import { generate, buildBalkonTopViewRects } from '@markec/cad-kernel';
@@ -34,7 +34,7 @@ function Field({ label, value, onChange, min, max, step }: {
   );
 }
 
-export default function BalkonEstimator() {
+export default function BalkonEstimator({ loadRequest }: { loadRequest?: { project: MarkecProject; token: number } }) {
   const [length, setLength] = useState(BALKON.length);
   const [width, setWidth] = useState(BALKON.width);
   const [boardGap, setBoardGap] = useState(BALKON.boardGap);
@@ -96,6 +96,10 @@ export default function BalkonEstimator() {
           setVatPct(i.vatPct); setMarginPct(i.marginPct);
           setRuleSetId(p.ruleSetId);
   };
+
+  useEffect(() => {
+    if (loadRequest !== undefined) handleProjectLoad(loadRequest.project);
+  }, [loadRequest?.token]);
 
   return (
     <section className="panel">

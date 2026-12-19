@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { DeckParams } from '@markec/types';
 import { STATIC_ASSESSMENT_DISCLAIMER } from '@markec/types';
 import { generate, buildTopViewRects } from '@markec/cad-kernel';
@@ -34,7 +34,7 @@ function Field({ label, value, onChange, min, max, step }: {
   );
 }
 
-export default function DeckEstimator() {
+export default function DeckEstimator({ loadRequest }: { loadRequest?: { project: MarkecProject; token: number } }) {
   const [length, setLength] = useState(DECK.length);
   const [width, setWidth] = useState(DECK.width);
   const [gap, setGap] = useState(DECK.boardGap);
@@ -81,6 +81,10 @@ export default function DeckEstimator() {
           setTransportKm(i.transportKm); setVatPct(i.vatPct); setMarginPct(i.marginPct);
           setRuleSetId(p.ruleSetId);
   };
+
+  useEffect(() => {
+    if (loadRequest !== undefined) handleProjectLoad(loadRequest.project);
+  }, [loadRequest?.token]);
 
   return (
     <section className="panel">

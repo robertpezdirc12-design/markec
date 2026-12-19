@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { StairsParams } from '@markec/types';
 import { STAIRS_TARGET_RISER_MM } from '@markec/cad-kernel';
 import { STATIC_ASSESSMENT_DISCLAIMER } from '@markec/types';
@@ -37,7 +37,7 @@ function Field({ label, value, onChange, min, max, step }: {
 
 interface StairsInputsState extends StairsInputs {}
 
-export default function StairsEstimator() {
+export default function StairsEstimator({ loadRequest }: { loadRequest?: { project: MarkecProject; token: number } }) {
   const [totalRise, setTotalRise] = useState(STAIRS.totalRise);
   const [treadDepth, setTreadDepth] = useState(STAIRS.treadDepth);
   const [width, setWidth] = useState(STAIRS.width);
@@ -90,6 +90,10 @@ export default function StairsEstimator() {
           setVatPct(i.vatPct); setMarginPct(i.marginPct);
           setRuleSetId(p.ruleSetId);
   };
+
+  useEffect(() => {
+    if (loadRequest !== undefined) handleProjectLoad(loadRequest.project);
+  }, [loadRequest?.token]);
 
   return (
     <section className="panel">

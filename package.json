@@ -1,0 +1,21 @@
+{
+  "name": "markec",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Markec — specialized business-CAD platform for made-to-measure WPC constructions",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b",
+    "build:web": "npm run build -w @markec/web"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.9"
+  }
+}

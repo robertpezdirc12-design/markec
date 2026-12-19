@@ -1,0 +1,14 @@
+{
+  "name": "@markec/dxf-export",
+  "version": "0.1.0",
+  "description": "Minimal DXF R12 writer for Markec: layer-based 2D geometry export (autonomous, no deps)",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

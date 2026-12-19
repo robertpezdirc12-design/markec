@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules/
+**/dist/
+**/build/
+.vercel/
+# environment / secrets (never commit tokens)
+.env
+.env.*
+*.local
+# local agent/project data — not part of the product
+.workbuddy-ai/
+/project-id
+# logs
+*.log
+npm-debug.log*
+# WorkBuddy session artifacts and Vite/Vitest temp configs
+.wbapp_*.genie
+.workbuddy/
+**/*.timestamp-*.mjs

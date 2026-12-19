@@ -4,7 +4,7 @@
 // prices + wasteRules, Quote že vsebuje vatPct/marginPct/currency — snapshot je
 // torej trajen zapis teh vrednosti + kopija rule_set + vhodni parametri.
 
-import type { BOM, Quote, RuleSet } from '@markec/types';
+import type { BOM, ConstructionParams, Element, Quote, RuleSet } from '@markec/types';
 
 export type SnapshotKind =
   | 'terasa' | 'ograja' | 'stopnice' | 'fasada' | 'balkon' | 'nadstreshek';
@@ -25,6 +25,8 @@ export interface CalcSnapshot {
   /** Zamrznjen izračun ponudbe (vsebuje vatPct/marginPct/currency). */
   quote: Quote;
   warnings: string[];
+  /** Zamrznjen geometrijski model za 3D pogled stranke (stari snapshoti ga nimajo). */
+  model?: { params: ConstructionParams; elements: Element[] };
 }
 
 const KEY = 'markec.snapshots.v1';

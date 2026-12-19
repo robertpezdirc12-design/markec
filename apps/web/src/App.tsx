@@ -12,18 +12,20 @@ import BalkonEstimator from './BalkonEstimator';
 import NadstreshekEstimator from './NadstreshekEstimator';
 import RuleSetManager from './RuleSetManager';
 import SnapshotManager from './SnapshotManager';
+import CustomerView from './CustomerView';
 import ProjectsView from './ProjectsView';
 import QuickStart from './QuickStart';
 
 
 type Tab = 'terasa' | 'ograja' | 'stopnice' | 'fasade' | 'balkoni' | 'nadstreski' | 'pravila' | 'snapshots';
-type Section = 'dashboard' | 'studio' | 'offers' | 'projects';
+type Section = 'dashboard' | 'studio' | 'offers' | 'projects' | 'customer';
 
 const NAV: Array<{ key: Section; label: string }> = [
   { key: 'dashboard', label: 'Nadzorna plošča' },
   { key: 'studio', label: 'CAD Studio' },
   { key: 'offers', label: 'Ponudbe' },
   { key: 'projects', label: 'Projekti' },
+  { key: 'customer', label: 'Pogled stranke' },
 ];
 
 const TAB_FOR_KIND: Record<MarkecProject['kind'], Tab> = {
@@ -39,6 +41,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('terasa');
   const [section, setSection] = useState<Section>('dashboard');
   const [loadRequest, setLoadRequest] = useState<{ project: MarkecProject; token: number } | undefined>(undefined);
+  const [customerId, setCustomerId] = useState('');
 
   const kpis = [
     { label: 'Shranjeni projekti', value: listProjects().length },
@@ -111,7 +114,8 @@ export default function App() {
         </>
       )}
 
-      {section === 'offers' && <SnapshotManager />}
+      {section === 'offers' && <SnapshotManager onCustomerView={(id) => { setCustomerId(id); setSection('customer'); }} />}
+      {section === 'customer' && <CustomerView initialId={customerId} />}
       {section === 'projects' && <ProjectsView onOpen={openProject} />}
 
       <footer className="muted small">

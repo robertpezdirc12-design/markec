@@ -2,7 +2,7 @@
 // (cene + pravila odpada + rule_set + DDV/marža/valuta/delo + kosovnica + ponudba).
 
 import { useState } from 'react';
-import type { BOM, Quote, RuleSet } from '@markec/types';
+import type { BOM, GeneratedModel, Quote, RuleSet } from '@markec/types';
 import { frozenCopy, saveSnapshot } from './snapshotStore';
 import type { CalcSnapshot, SnapshotKind } from './snapshotStore';
 
@@ -23,6 +23,7 @@ export default function SnapshotSave(props: {
   bom: BOM;
   quote: Quote;
   warnings: string[];
+  model: GeneratedModel;
 }) {
   const [label, setLabel] = useState('');
   const [savedId, setSavedId] = useState('');
@@ -45,6 +46,7 @@ export default function SnapshotSave(props: {
       bom: frozenCopy(props.bom),
       quote: frozenCopy(props.quote),
       warnings: props.warnings.slice(),
+      model: frozenCopy({ params: props.model.params, elements: props.model.elements }),
     };
     try {
       saveSnapshot(snap);

@@ -216,7 +216,7 @@ export default function DeckEstimator({ loadRequest }: { loadRequest?: { project
           <SnapshotSave
             kind="terasa"
             inputs={{ length, width, gap, joistSpacing, laborRate, transportKm, vatPct, marginPct }}
-            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.35 }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
+            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.35 }} ruleSet={activeRuleSet} model={model} bom={model.bom} quote={quote} warnings={model.warnings} />
         </div>
       )}
 

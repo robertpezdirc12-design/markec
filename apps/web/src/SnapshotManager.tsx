@@ -33,7 +33,7 @@ function exportSnapshot(s: CalcSnapshot): void {
   URL.revokeObjectURL(url);
 }
 
-function SnapCard(props: { s: CalcSnapshot; open: boolean; onToggle: () => void; onDelete: () => void }) {
+function SnapCard(props: { s: CalcSnapshot; open: boolean; onToggle: () => void; onDelete: () => void; onCustomerView?: () => void }) {
   const s = props.s;
   const approved = s.ruleSet !== null && s.ruleSet.approvedBy !== undefined && s.ruleSet.approvedBy !== '';
   return (
@@ -97,13 +97,14 @@ function SnapCard(props: { s: CalcSnapshot; open: boolean; onToggle: () => void;
       <div className="rs-actions">
         <button onClick={props.onToggle}>{props.open ? 'Zapri' : 'Ogled'}</button>
         <button onClick={() => exportSnapshot(s)}>Izvozi JSON</button>
+        {props.onCustomerView !== undefined && <button onClick={props.onCustomerView}>Pogled stranke</button>}
         <button className="danger" onClick={props.onDelete}>Izbriši</button>
       </div>
     </div>
   );
 }
 
-export default function SnapshotManager() {
+export default function SnapshotManager(props: { onCustomerView?: (id: string) => void }) {
   const [snapCount, setSnapCount] = useState<number>(listSnapshots().length);
   const [openId, setOpenId] = useState('');
   const [msg, setMsg] = useState('');
@@ -175,6 +176,7 @@ export default function SnapshotManager() {
           open={openId === s.id}
           onToggle={() => setOpenId(openId === s.id ? '' : s.id)}
           onDelete={() => handleDelete(s)}
+          onCustomerView={() => props.onCustomerView !== undefined && props.onCustomerView(s.id)}
         />
       ))}
     </section>

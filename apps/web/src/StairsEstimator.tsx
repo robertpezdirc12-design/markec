@@ -223,7 +223,7 @@ export default function StairsEstimator() {
           <SnapshotSave
             kind="stopnice"
             inputs={{ totalRise, treadDepth, width, laborRate, transportKm, vatPct, marginPct }}
-            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.5, laborAreaM2: Math.max(1, stairsAreaM2) }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
+            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.5, laborAreaM2: Math.max(1, (totalRise / STAIRS_TARGET_RISER_MM) * treadDepth * width / 1e6) }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
         </div>
       )}
 

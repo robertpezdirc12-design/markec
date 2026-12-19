@@ -132,7 +132,7 @@ export interface NestingPlan {
 // ---------------------------------------------------------------------------
 
 /** Which market/standard a rule set belongs to. */
-export type RuleSetId = 'SI' | 'EU' | 'CUSTOM';
+export type RuleSetId = string; // sistemski 'SI'/'EU'/'CUSTOM' + uporabniški seti (D5)
 
 /** A single machine-checkable construction rule the kernel can evaluate. */
 export interface ConstructionRule {

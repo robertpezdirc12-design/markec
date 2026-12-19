@@ -214,7 +214,7 @@ export default function FenceEstimator() {
           <SnapshotSave
             kind="ograja"
             inputs={{ length, height, postSpacing, railCount, slatSpacing, laborRate, transportKm, vatPct, marginPct }}
-            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.45, laborAreaM2: fenceAreaM2 }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
+            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.45, laborAreaM2: (length * height) / 1e6 }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
         </div>
       )}
 

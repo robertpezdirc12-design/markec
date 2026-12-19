@@ -225,7 +225,7 @@ export default function BalkonEstimator() {
           <SnapshotSave
             kind="balkon"
             inputs={{ length, width, boardGap, joistSpacing, railHeight, postSpacing, railCount, slatSpacing, laborRate, transportKm, vatPct, marginPct }}
-            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.45, laborAreaM2: plateM2 + railingM2 }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
+            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.45, laborAreaM2: ((length * width) + (2 * width + length) * railHeight) / 1e6 }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
         </div>
       )}
 

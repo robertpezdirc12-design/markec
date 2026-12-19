@@ -17,3 +17,5 @@ npm-debug.log*
 .wbapp_*.genie
 .workbuddy/
 **/*.timestamp-*.mjs
+
+.vercel

@@ -227,7 +227,7 @@ export default function NadstreshekEstimator() {
           <SnapshotSave
             kind="nadstreshek"
             inputs={{ length, depth, wallHeight, frontHeight, rafterSpacing, purlinSpacing, postSpacing, laborRate, transportKm, vatPct, marginPct }}
-            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.5, laborAreaM2: roofAreaM2 }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
+            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.5, laborAreaM2: (length * depth) / 1e6 }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
         </div>
       )}
 

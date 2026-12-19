@@ -220,7 +220,7 @@ export default function FasadaEstimator() {
           <SnapshotSave
             kind="fasada"
             inputs={{ length, height, boardGap, battenSpacing, orientation, laborRate, transportKm, vatPct, marginPct }}
-            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.4, laborAreaM2: fasadaAreaM2 }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
+            settings={{ laborRate, transportKm, transportPerKm: 0.5, hoursPerM2: 0.4, laborAreaM2: (length * height) / 1e6 }} ruleSet={activeRuleSet} bom={model.bom} quote={quote} warnings={model.warnings} />
         </div>
       )}
 

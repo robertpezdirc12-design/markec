@@ -7,6 +7,7 @@ import { CATALOG, PRICES, WASTE, FASADA, eur } from './demo-data';
 import { allRuleSets } from './ruleSetStore';
 import SnapshotSave from './SnapshotSave';
 import Editor2D from './Editor2D';
+import LiveSummary from './LiveSummary';
 import Model2DView from './Model2DView';
 import Model3DView from './Model3DView';
 import NestingView from './NestingView';
@@ -180,6 +181,9 @@ export default function FasadaEstimator({ loadRequest }: { loadRequest?: { proje
       )}
 
       {error && <div className="error">{error}</div>}
+      {model && quote && (
+        <LiveSummary model={model} quote={quote} warningCount={model.warnings.length} />
+      )}
 
       {model && quote && (
         <div className="results">

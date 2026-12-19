@@ -5,7 +5,7 @@
 // urejanje pa spreminja parametrične mere — jedro ostane vir resnice, ne risba.
 
 import { useEffect, useRef, useState } from 'react';
-import type { MouseEvent as ReactMouseEvent } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent } from 'react';
 import type { Rect2D } from '@markec/cad-kernel';
 
 export interface EditorGroup {
@@ -53,6 +53,9 @@ export default function Editor2D(props: {
   const [dragging, setDragging] = useState<'' | 'x' | 'y'>('');
   const [live, setLive] = useState<{ x: number; y: number } | null>(null);
   const [info, setInfo] = useState<{ kind: string; layer: string; x: number; y: number; w: number; h: number } | null>(null);
+  const [hover, setHover] = useState<'' | 'x' | 'y'>('');
+  const historyRef = useRef<Array<{ x: number; y: number }>>([]);
+  const histIndexRef = useRef(-1);
 
   const ensured = { ...Object.fromEntries(props.groups.map((g) => [g.key, true])), ...visible };
 
@@ -104,6 +107,11 @@ export default function Editor2D(props: {
     ctx.fillStyle = '#f2a33c';
     if (props.editableX !== false) ctx.fillRect(ox + wPx - 5, oy + hPx / 2 - 5, 10, 10);
     if (props.editableY !== false) ctx.fillRect(ox + wPx / 2 - 5, yEdgePx - 5, 10, 10);
+    ctx.fillStyle = '#e6e9ef';
+    ctx.font = '11px "Segoe UI", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    if (props.editableX !== false) ctx.fillText('↔', ox + wPx - 5, oy + hPx / 2 - 11);
+    if (props.editableY !== false) ctx.fillText('↕', ox + wPx / 2 - 10, yEdgePx - 11);
 
     ctx.fillStyle = '#e6e9ef';
     ctx.font = '11px "Segoe UI", system-ui, sans-serif';
@@ -161,6 +169,60 @@ export default function Editor2D(props: {
     }
   }
 
+  function commit(next: { x: number; y: number }): void {
+    if (historyRef.current.length > histIndexRef.current + 1) {
+      historyRef.current = historyRef.current.slice(0, histIndexRef.current + 1);
+    }
+    historyRef.current.push(next);
+    if (historyRef.current.length > 50) historyRef.current.shift();
+    histIndexRef.current = historyRef.current.length - 1;
+    props.onDimChange(next.x, next.y);
+  }
+
+  function nudge(dx: number, dy: number): void {
+    const x = Math.min(props.maxX, Math.max(props.minX, props.dimX + dx));
+    const y = Math.min(props.maxY, Math.max(props.minY, props.dimY + dy));
+    commit({ x: x, y: y });
+  }
+
+  function onKeyDown(e: ReactKeyboardEvent<HTMLCanvasElement>): void {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      if (e.shiftKey) {
+        if (histIndexRef.current < historyRef.current.length - 1) {
+          histIndexRef.current += 1;
+          const v = historyRef.current[histIndexRef.current];
+          props.onDimChange(v.x, v.y);
+        }
+      } else if (histIndexRef.current > 0) {
+        histIndexRef.current -= 1;
+        const v = historyRef.current[histIndexRef.current];
+        props.onDimChange(v.x, v.y);
+      }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      if (histIndexRef.current < historyRef.current.length - 1) {
+        histIndexRef.current += 1;
+        const v = historyRef.current[histIndexRef.current];
+        props.onDimChange(v.x, v.y);
+      }
+      return;
+    }
+    const step = e.shiftKey ? 10 : 1;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); nudge(-step, 0); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); nudge(step, 0); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); nudge(0, -step); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); nudge(0, step); }
+  }
+
+  function onCanvasMove(e: ReactMouseEvent<HTMLCanvasElement>): void {
+    if (dragging !== '') return;
+    const pt = pxOf(e);
+    setHover(handleHit(pt.px, pt.py));
+  }
+
   // Okenski poslušalci med vlečenjem: mm se računa iz geometrije ob začetku
   // vlečenja (dragGeoRef), zato preslikava ostane stabilna tudi ko se merilo
   // med preračuni rahlo spremeni. Pri flipY se y pretvori v mm od tal.
@@ -184,7 +246,7 @@ export default function Editor2D(props: {
     }
     function onUp(): void {
       const lv = liveRef.current;
-      if (lv !== null) props.onDimChange(lv.x, lv.y);
+      if (lv !== null) commit(lv);
       liveRef.current = null;
       setDragging('');
       setLive(null);
@@ -247,13 +309,17 @@ export default function Editor2D(props: {
       <canvas
         ref={canvasRef}
         className="ed-canvas"
+        tabIndex={0}
         onMouseDown={onMouseDown}
+        onMouseMove={onCanvasMove}
+        onKeyDown={onKeyDown}
         onClick={onClickInspect}
+        style={{ cursor: hover === 'x' ? 'col-resize' : hover === 'y' ? 'row-resize' : 'crosshair' }}
       />
       <p className="muted small">
         Povleci oranžni desni rob ({props.labelX}) ali {props.flipY === true ? 'zgornji' : 'spodnji'} rob ({props.labelY}) —
         vrednost se poključa na {snap} mm in model se takoj preračuna (elementi se postavijo samodejno).
-        Klik elementa pokaže podrobnosti.
+        Klik elementa pokaže podrobnosti. Puščice premaknejo izbrano mer za 1 mm (Shift 10 mm), Ctrl+Z / Ctrl+Y razveljavita.
       </p>
       {info !== null && (
         <div className="ed-info">

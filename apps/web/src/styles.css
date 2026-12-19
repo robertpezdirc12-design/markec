@@ -450,3 +450,51 @@ footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px;
   padding: 12px 14px; margin: 10px 0;
 }
 .pj-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* ---- Hitri zagon ---- */
+.qs-wrap {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; margin-top: 16px;
+}
+.qs-steps { display: flex; gap: 10px; flex-wrap: wrap; }
+.qs-step {
+  font-size: 12px; color: var(--muted-foreground);
+  border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px;
+}
+.qs-step.on { color: var(--accent); border-color: var(--accent); }
+.qs-step.done { color: var(--accent2); border-color: var(--accent2); }
+.qs-body { min-height: 150px; margin: 14px 0 8px; }
+.qs-body h3 { margin: 0 0 12px; font-size: 15px; font-weight: 500; }
+.qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.qs-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted-foreground); }
+.qs-grid input, .qs-field select {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  color: var(--text); padding: 7px 9px; font-size: 13px;
+}
+.qs-kind {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--text); padding: 12px; font-size: 13px; cursor: pointer;
+}
+.qs-kind.on { border-color: var(--accent); color: var(--accent); }
+.qs-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted-foreground); }
+.qs-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.qs-actions button {
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 6px;
+  padding: 7px 14px; font-size: 13px; cursor: pointer;
+}
+.qs-actions button:disabled { color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+.qs-actions button:hover:not(:disabled) { background: var(--accent); color: #17120a; }
+
+/* ---- Lebdeči povzetek kalkulacije ---- */
+.live-summary {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--accent); border-radius: 8px;
+  padding: 8px 14px; margin: 10px 0;
+}
+.live-summary > div { display: flex; flex-direction: column; gap: 2px; }
+.ls-label { font-size: 11px; color: var(--muted-foreground); }
+.live-summary strong { font-size: 13px; font-weight: 500; color: var(--text); }
+.live-summary .ls-price { color: var(--accent2); font-size: 15px; }
+.live-summary .ls-warn { color: var(--danger); }

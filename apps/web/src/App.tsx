@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import type { MarkecProject } from './project';
+import { listProjects } from './project';
+import { listSnapshots } from './snapshotStore';
+import { allRuleSets } from './ruleSetStore';
+import { systemTemplates, userTemplates } from './templateStore';
 import DeckEstimator from './DeckEstimator';
 import FenceEstimator from './FenceEstimator';
 import StairsEstimator from './StairsEstimator';
@@ -9,14 +13,8 @@ import NadstreshekEstimator from './NadstreshekEstimator';
 import RuleSetManager from './RuleSetManager';
 import SnapshotManager from './SnapshotManager';
 import ProjectsView from './ProjectsView';
+import QuickStart from './QuickStart';
 
-// Sample KPI figures — "primer izgleda, ne dejanski poslovni podatki" (PLAN §1).
-const KPI = [
-  { label: 'Nova povpraševanja', value: 12 },
-  { label: 'Aktivne ponudbe', value: 8 },
-  { label: 'Projekti v izvedbi', value: 6 },
-  { label: 'Čakajo na montažo', value: 4 },
-];
 
 type Tab = 'terasa' | 'ograja' | 'stopnice' | 'fasade' | 'balkoni' | 'nadstreski' | 'pravila' | 'snapshots';
 type Section = 'dashboard' | 'studio' | 'offers' | 'projects';
@@ -41,6 +39,13 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('terasa');
   const [section, setSection] = useState<Section>('dashboard');
   const [loadRequest, setLoadRequest] = useState<{ project: MarkecProject; token: number } | undefined>(undefined);
+
+  const kpis = [
+    { label: 'Shranjeni projekti', value: listProjects().length },
+    { label: 'Zamrznjene ponudbe', value: listSnapshots().length },
+    { label: 'Rule seti', value: allRuleSets().length },
+    { label: 'Predloge', value: systemTemplates().length + userTemplates().length },
+  ];
 
   function openProject(p: MarkecProject): void {
     setTab(TAB_FOR_KIND[p.kind]);
@@ -69,15 +74,16 @@ export default function App() {
       {section === 'dashboard' && (
         <>
           <section className="kpi-row">
-            {KPI.map((k) => (
+            {kpis.map((k) => (
               <div className="kpi" key={k.label}>
                 <div className="kpi-value">{k.value}</div>
                 <div className="kpi-label">{k.label}</div>
               </div>
             ))}
           </section>
-          <p className="muted small">Prikazane številke so primer izgleda, ne dejanski poslovni podatki.</p>
-          <button className="cta" onClick={() => setSection('studio')}>Odpri CAD Studio →</button>
+          <p className="muted small">Števila izhajajo iz lokalne shrambe v tem brskalniku.</p>
+          <button className="cta" onClick={() => setSection('studio')}>Odpri CAD Studio — strokovni način →</button>
+          <QuickStart onStart={openProject} />
         </>
       )}
 
